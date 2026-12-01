@@ -25,7 +25,7 @@ http_port=${HTTP_PORT:-18081}
 https_port=${HTTPS_PORT:-18443}
 http="http://localhost:$http_port"
 https="https://localhost:$https_port"
-export APP_DB="$tmp/social.sqlite3" FORCE_HTTPS=1 RATELIMIT_STORAGE_URI=memory://
+export APP_DB="$tmp/social.sqlite3" FORCE_HTTPS=1 ENABLE_METRICS=0 RATELIMIT_STORAGE_URI=memory://
 unset JWT_SECRET
 if python -c 'from app import create_app; create_app()' > "$tmp/startup.log" 2>&1; then
   echo "Expected startup to fail when JWT_SECRET is missing." >&2

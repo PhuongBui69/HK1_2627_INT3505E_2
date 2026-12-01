@@ -1,0 +1,43 @@
+rule_files:
+  - alerts.yml
+evaluation_interval: 1m
+tests:
+  - name: sustained errors trigger after the hold period
+    interval: 1m
+    input_series:
+      - series: 'flask_http_request_total{job="flask-api",method="GET",status="200"}'
+        values: '0+95x10'
+      - series: 'flask_http_request_total{job="flask-api",method="GET",status="500"}'
+        values: '0+5x10'
+    alert_rule_test:
+      - eval_time: 5m
+        alertname: FlaskHigh5xxRate
+        exp_alerts: []
+      - eval_time: 6m
+        alertname: FlaskHigh5xxRate
+        exp_alerts:
+          - exp_labels:
+              severity: warning
+            exp_annotations:
+              summary: Flask API 5xx over 1%
+              description: The 5-minute 5xx ratio exceeded 1% for 5 minutes with at least 30 requests in the window.
+  - name: sparse 5xx traffic and high-volume 4xx traffic stay below the alert condition
+    interval: 1m
+    input_series:
+      - series: 'flask_http_request_total{job="flask-api",method="GET",status="500"}'
+        values: '0+1x10'
+      - series: 'flask_http_request_total{job="flask-api",method="GET",status="404"}'
+        values: '0+228x10'
+    alert_rule_test:
+      - eval_time: 10m
+        alertname: FlaskHigh5xxRate
+        exp_alerts: []
+  - name: sparse traffic stays quiet even when all responses are 5xx
+    interval: 1m
+    input_series:
+      - series: 'flask_http_request_total{job="flask-api",method="GET",status="503"}'
+        values: '0+1x10'
+    alert_rule_test:
+      - eval_time: 10m
+        alertname: FlaskHigh5xxRate
+        exp_alerts: []

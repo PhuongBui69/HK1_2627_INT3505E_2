@@ -4,4 +4,5 @@ Flask-Limiter[redis]==4.1.1
 PyJWT==2.12.1
 marshmallow==4.3.1
 argon2-cffi==25.1.0
+prometheus-flask-exporter==0.23.2
 gunicorn==26.0.0

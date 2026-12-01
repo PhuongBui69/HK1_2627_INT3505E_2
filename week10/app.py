@@ -14,6 +14,7 @@ from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
 from flask_talisman import Talisman
 from marshmallow import Schema, ValidationError, fields, validate
+from prometheus_flask_exporter import PrometheusMetrics
 from werkzeug.exceptions import HTTPException
 
 from storage import can_read, close_db, get_db, get_post, init_db
@@ -75,6 +76,7 @@ def create_app(config=None):
         JWT_SECRET=os.getenv("JWT_SECRET"),
         RATELIMIT_STORAGE_URI=os.getenv("RATELIMIT_STORAGE_URI", "memory://"),
         FORCE_HTTPS=os.getenv("FORCE_HTTPS", "1") == "1",
+        ENABLE_METRICS=os.getenv("ENABLE_METRICS", "0") == "1",
         MAX_CONTENT_LENGTH=16 * 1024,
         TRUSTED_HOSTS=os.getenv("TRUSTED_HOSTS", "localhost,127.0.0.1,api").split(","),
     )
@@ -86,6 +88,14 @@ def create_app(config=None):
     init_db(app.config["DATABASE"])
     app.teardown_appcontext(close_db)
     dummy_hash = PASSWORDS.hash(uuid4().hex)
+
+    if app.config["ENABLE_METRICS"]:
+        PrometheusMetrics(
+            app,
+            group_by="url_rule",
+            excluded_paths=[r"^/(?:healthz|livez|readyz|metrics)$"],
+            buckets=(0.001, 0.0025, 0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1, 2, 5),
+        )
 
     @app.before_request
     def initialize_request():

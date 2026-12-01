@@ -17,6 +17,7 @@ def client(tmp_path):
         "DATABASE": str(tmp_path / "test.sqlite3"),
         "JWT_SECRET": secrets.token_hex(32),
         "FORCE_HTTPS": True,
+        "ENABLE_METRICS": False,
         "RATELIMIT_STORAGE_URI": "memory://",
     })
     for name in ("alice", "bob"):

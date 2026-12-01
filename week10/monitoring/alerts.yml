@@ -1,0 +1,18 @@
+groups:
+  - name: flask-red
+    rules:
+      - alert: FlaskHigh5xxRate
+        expr: >-
+          (
+            sum(rate(flask_http_request_total{job="flask-api",status=~"5.."}[5m]))
+            /
+            sum(rate(flask_http_request_total{job="flask-api"}[5m]))
+          ) > 0.01
+          and
+          sum(increase(flask_http_request_total{job="flask-api"}[5m])) >= 30
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: Flask API 5xx over 1%
+          description: The 5-minute 5xx ratio exceeded 1% for 5 minutes with at least 30 requests in the window.

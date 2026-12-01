@@ -1,0 +1,21 @@
+Grafana 12.1.0 · Flask API · RED
+Prometheus 3.5.0
+Scrape target: http://api:8000/metrics · UP
+Demo workload: 2026-12-01T21:28:26+07:00 to 2026-12-01T21:30:52+07:00
+HTTP counts: {200: 699, 201: 1, 204: 1, 404: 56}
+
+Live Prometheus evaluation at workload completion:
+  Request rate: 5.36364 reqps
+  HTTP 5xx rate: 0 percent
+  Request duration p95: 0.002475 s
+  Request duration p99: 0.02175 s
+
+Alert: FlaskHigh5xxRate · health=ok · state=inactive
+Checking /etc/prometheus/prometheus.yml
+  SUCCESS: 1 rule files found
+ SUCCESS: /etc/prometheus/prometheus.yml is valid prometheus config file syntax
+
+Checking /etc/prometheus/alerts.yml
+  SUCCESS: 1 rules found
+
+  SUCCESS
