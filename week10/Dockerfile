@@ -7,10 +7,12 @@ RUN python -m venv /opt/venv \
 FROM python:3.12-slim
 ENV PATH="/opt/venv/bin:$PATH" \
     PYTHONDONTWRITEBYTECODE=1 \
-    PYTHONUNBUFFERED=1
+    PYTHONUNBUFFERED=1 \
+    APP_DB=/data/social.sqlite3
 WORKDIR /app
+RUN mkdir /data && chown 65532:65532 /data
 COPY --from=build /opt/venv /opt/venv
-COPY app.py ./
+COPY app.py storage.py ./
 USER 65532:65532
 EXPOSE 8000
 HEALTHCHECK --interval=10s --timeout=2s --start-period=10s --retries=3 \

@@ -3,4 +3,5 @@ GET /readyz: {"status":"ready"}
 GET /healthz: {"status":"ok"}
 Runtime UID: 65532
 actionlint 1.7.7: PASS
-pytest: 3 passed
+Python 3.12.16
+pytest: 11 passed

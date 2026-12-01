@@ -45,7 +45,9 @@ jobs:
           docker build --label "org.opencontainers.image.revision=$GITHUB_SHA" \
             --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
             --tag "$image" week10
-          docker run --detach --name week10-smoke \
+          export JWT_SECRET
+          JWT_SECRET="$(openssl rand -hex 32)"
+          docker run --detach --name week10-smoke -e JWT_SECRET \
             -p 127.0.0.1:18000:8000 "$image"
           trap 'docker rm -f week10-smoke >/dev/null 2>&1 || true' EXIT
           if ! curl --fail --silent --show-error --retry 15 --retry-delay 1 \

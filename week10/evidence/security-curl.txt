@@ -1,0 +1,38 @@
+[Secrets] Startup failed closed without JWT_SECRET
+[Talisman] Redirect plain HTTP to HTTPS         HTTP 301
+Location: https://localhost:18081/auth/login
+[Talisman] Ignore untrusted forwarded scheme    HTTP 301
+[Talisman/JWT] Login over verified TLS          HTTP 200
+Strict-Transport-Security: max-age=31556926; includeSubDomains
+Content-Security-Policy: default-src 'none'; frame-ancestors 'none'
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Cache-Control: no-store
+[JWT] Reject missing access token               HTTP 401
+[JWT] Reject invalid access token               HTTP 401
+[JWT] Reject expired access token               HTTP 401
+[Validation] Reject wrong type and extra field  HTTP 400
+[Validation/JWT] Accept valid post              HTTP 201
+[CRUD] Read own private post                    HTTP 200
+[CRUD] Update own private post                  HTTP 200
+[Authz] Login as a second user                  HTTP 200
+[Authz] Deny access to another private post     HTTP 404
+[CRUD] Delete own post                          HTTP 204
+[Rate limit/user] POST 3 of 10                  HTTP 201
+[Rate limit/user] POST 4 of 10                  HTTP 201
+[Rate limit/user] POST 5 of 10                  HTTP 201
+[Rate limit/user] POST 6 of 10                  HTTP 201
+[Rate limit/user] POST 7 of 10                  HTTP 201
+[Rate limit/user] POST 8 of 10                  HTTP 201
+[Rate limit/user] POST 9 of 10                  HTTP 201
+[Rate limit/user] POST 10 of 10                 HTTP 201
+[Rate limit/user] Reject POST 11 for Alice      HTTP 429
+X-RateLimit-Limit: 10
+X-RateLimit-Remaining: 0
+Retry-After: 59
+[Rate limit/user] Bob still has quota           HTTP 201
+[Rate limit/IP] Login 3 of 5                    HTTP 200
+[Rate limit/IP] Login 4 of 5                    HTTP 200
+[Rate limit/IP] Login 5 of 5                    HTTP 200
+[Rate limit/IP] Reject login 6 for same IP      HTTP 429
+All curl checks passed.
