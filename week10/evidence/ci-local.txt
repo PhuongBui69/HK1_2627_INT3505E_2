@@ -1,0 +1,6 @@
+Docker multi-stage build: PASS
+GET /readyz: {"status":"ready"}
+GET /healthz: {"status":"ok"}
+Runtime UID: 65532
+actionlint 1.7.7: PASS
+pytest: 3 passed
